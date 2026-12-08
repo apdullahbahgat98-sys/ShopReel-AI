@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="ShopReel AI — سجّل فويس 15 ثانية بالعامية وخد 5 ريلز جاهزة تبيع لمحلك.">
+<link rel="icon" href="data:,">
+<title>ShopReel AI — ريلز المحلات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light dark;
+  --bg:#f4f3fb; --bg2:#eceafd; --panel:#ffffff; --panel2:#f7f6ff;
+  --ink:#131022; --muted:#5d5875; --line:rgba(19,16,34,.13);
+  --coral:#ff3e2f; --orange:#ff7a1a; --amber:#ffb800; --mint:#00b98a;
+  --violet:#6d4aff; --pink:#f02d7d;
+  --grad:linear-gradient(120deg,#ff3e2f,#f02d7d 55%,#6d4aff);
+  --shadow:0 24px 60px -24px rgba(35,22,90,.28);
+  --nav:rgba(244,243,251,.82);
+  --input:#fbfaff;
+  --glow1:rgba(240,45,125,.16); --glow2:rgba(109,74,255,.16); --glow3:rgba(255,122,26,.14);
+  --gridline:rgba(19,16,34,.055);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a0912; --bg2:#100e1d; --panel:#151222; --panel2:#1a1630;
+    --ink:#f5f2ff; --muted:#a49dc2; --line:rgba(245,242,255,.13);
+    --shadow:0 30px 70px -28px rgba(0,0,0,.75);
+    --nav:rgba(10,9,18,.78);
+    --input:#0e0c1a;
+    --glow1:rgba(240,45,125,.24); --glow2:rgba(109,74,255,.26); --glow3:rgba(255,122,26,.18);
+    --gridline:rgba(245,242,255,.05);
+  }
+}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3,.display{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif}
+a{color:inherit}
+button,input,select{font-family:inherit}
+button{min-height:44px;cursor:pointer}
+::selection{background:var(--pink);color:#fff}
+.wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:60;background:var(--nav);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:20px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:19px;text-decoration:none;line-height:1.15}
+.logo-mark{width:42px;height:42px;border-radius:13px;background:var(--grad);display:grid;place-items:center;flex:none;box-shadow:0 10px 24px -8px rgba(240,45,125,.65);transform:rotate(-4deg)}
+.logo small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:11.5px;font-weight:600;color:var(--muted)}
+.nav-links{display:flex;gap:2px;margin-inline-start:auto}
+.nav-links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:99px;color:var(--muted);transition:.2s}
+.nav-links a:hover{color:var(--ink);background:var(--panel2)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:var(--grad);color:#fff;border:0;border-radius:99px;
+  padding:15px 30px;font-weight:700;font-size:16.5px;text-decoration:none;
+  box-shadow:0 16px 34px -12px rgba(240,45,125,.65);
+  transition:transform .18s,box-shadow .18s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 22px 42px -12px rgba(240,45,125,.75)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.btn.small{padding:10px 22px;font-size:14.5px;margin-inline-start:auto}
+.nav-links + .btn.small{margin-inline-start:0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:74px 0 0;text-align:center;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(560px 380px at 82% 0%,var(--glow1),transparent 65%),
+    radial-gradient(640px 420px at 12% 8%,var(--glow2),transparent 65%),
+    radial-gradient(520px 340px at 50% 88%,var(--glow3),transparent 65%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(var(--gridline) 1px,transparent 1px),
+    linear-gradient(90deg,var(--gridline) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 32%,#000 30%,transparent 78%);
+          mask-image:radial-gradient(ellipse 90% 70% at 50% 32%,#000 30%,transparent 78%);
+}
+.hero .wrap{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-weight:600;font-size:13.5px;box-shadow:var(--shadow)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--mint);display:block;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,185,138,.45)}55%{box-shadow:0 0 0 8px rgba(0,185,138,0)}}
+h1{font-size:clamp(42px,7.4vw,88px);line-height:1.28;font-weight:900;margin:30px auto 20px;max-width:980px;letter-spacing:-.5px}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .u{background:linear-gradient(90deg,var(--amber),var(--amber)) 0 97%/100% .085em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:.06em}
+.lede{font-size:clamp(16.5px,2vw,20px);line-height:1.9;color:var(--muted);font-weight:500;max-width:700px;margin:0 auto 34px}
+.lede b{color:var(--ink)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.hero-note{margin-top:16px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.stats{display:flex;justify-content:center;gap:clamp(26px,6vw,72px);margin:46px auto 8px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat b{display:block;font-family:"Noto Kufi Arabic",sans-serif;font-size:clamp(26px,3.4vw,38px);font-weight:900;line-height:1.2}
+.stat b em{font-style:normal;color:var(--pink)}
+.stat span{font-size:13.5px;font-weight:600;color:var(--muted)}
+
+/* phone stage */
+.stage{position:relative;margin:34px auto 0;max-width:900px;padding-bottom:64px;perspective:1200px}
+.stage::before{content:"";position:absolute;inset:auto 8% -6% 8%;height:180px;background:radial-gradient(closest-side,var(--glow1),transparent);filter:blur(10px);pointer-events:none}
+.phone{
+  width:min(302px,78vw);aspect-ratio:9/18.4;margin:0 auto;position:relative;z-index:3;
+  background:#0c0a16;border:1px solid rgba(255,255,255,.22);border-radius:44px;padding:11px;
+  box-shadow:0 50px 100px -30px rgba(20,8,60,.65),inset 0 0 0 2px #000;
+  transform:rotate(-2deg);transition:transform .35s ease-out;will-change:transform;
+}
+.screen{height:100%;border-radius:35px;overflow:hidden;position:relative;color:#fff;display:flex;flex-direction:column;padding:20px 18px;text-align:right;
+  background:linear-gradient(168deg,#ff6a1a,#f02d7d 52%,#5b2ee5)}
+.screen::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 240px at 85% 6%,rgba(255,220,120,.55),transparent 60%),radial-gradient(300px 300px at 0% 100%,rgba(0,0,0,.35),transparent 60%)}
+.notch{position:absolute;top:11px;inset-inline-start:50%;transform:translateX(50%);width:96px;height:24px;background:#0c0a16;border-radius:99px;z-index:4}
+.progress{height:4px;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden;margin:22px 0 16px;position:relative;z-index:2}
+.progress i{display:block;height:100%;width:0;background:#fff;border-radius:99px;animation:prog 4s linear infinite}
+@keyframes prog{from{width:0}to{width:100%}}
+.reel-shop{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;position:relative;z-index:2}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--amber);border:2px solid #fff;display:grid;place-items:center;color:#231400;font-weight:800;font-size:16px;flex:none}
+.reel-hook{font-family:"Noto Kufi Arabic",sans-serif;font-size:35px;font-weight:900;line-height:1.45;margin:auto 0 14px;position:relative;z-index:2;text-shadow:0 4px 24px rgba(0,0,0,.35);min-height:152px}
+.reel-price{display:flex;align-items:center;gap:11px;position:relative;z-index:2;margin-bottom:14px}
+.price-now{background:#fff;color:#c2185b;font-family:"Noto Kufi Arabic",sans-serif;font-weight:900;font-size:25px;padding:5px 16px;border-radius:14px;transform:rotate(-2deg);box-shadow:0 12px 26px -8px rgba(0,0,0,.45)}
+.price-was{text-decoration:line-through;font-weight:700;opacity:.9;font-size:17px}
+.wave{display:flex;align-items:flex-end;gap:3px;height:32px;position:relative;z-index:2;margin-bottom:12px}
+.wave i{flex:1;background:rgba(255,255,255,.92);border-radius:3px;animation:wave 1s ease-in-out infinite alternate}
+@keyframes wave{from{height:16%}to{height:100%}}
+.reel-cap{font-size:13.5px;font-weight:500;line-height:1.75;position:relative;z-index:2}
+.reel-cap b{color:#ffe08a}
+.side-card{
+  position:absolute;top:16%;width:196px;aspect-ratio:9/14.5;border-radius:28px;z-index:1;
+  padding:18px;color:#fff;text-align:right;display:flex;flex-direction:column;
+  box-shadow:0 40px 80px -30px rgba(20,8,60,.6);border:1px solid rgba(255,255,255,.25);
+}
+.side-card .tag{align-self:flex-start;background:rgba(0,0,0,.4);padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.side-card .hook{font-family:"Noto Kufi Arabic",sans-serif;font-weight:900;font-size:23px;line-height:1.5;margin:auto 0 10px;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.side-card .pr{font-weight:800;font-size:16px}
+.side-card .pr s{opacity:.75;font-weight:600;font-size:13.5px}
+.sc-r{inset-inline-start:2%;transform:rotate(7deg);background:linear-gradient(165deg,#00b98a,#0077b6 75%)}
+.sc-l{inset-inline-end:2%;transform:rotate(-7deg);background:linear-gradient(165deg,#6d4aff,#f02d7d 80%)}
+.chip{
+  position:absolute;z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:12px 18px;font-weight:700;font-size:14px;box-shadow:var(--shadow);text-align:right;line-height:1.45;
+  animation:floaty 5.5s ease-in-out infinite;
+}
+.chip small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.chip b{color:var(--pink)}
+.chip.c1{top:7%;inset-inline-start:9%}
+.chip.c2{bottom:16%;inset-inline-end:7%;animation-delay:-2.4s}
+.chip.c3{bottom:38%;inset-inline-start:5%;animation-delay:-1.2s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-11px) rotate(1deg)}}
+.anatomy{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px;position:relative;z-index:2}
+.anatomy span{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 17px;font-size:13.5px;font-weight:700}
+.anatomy span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink);margin-inline-end:8px;vertical-align:2px}
+
+/* marquee */
+.marquee-wrap{overflow:clip;padding:14px 0 8px;margin-top:18px}
+.marquee{background:var(--ink);color:var(--bg);overflow:hidden;padding:15px 0;transform:rotate(-1.1deg);width:calc(100% + 48px);margin-inline:-24px}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 30s linear infinite;font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:17px;white-space:nowrap}
+.marquee-track span::after{content:"✦";margin-inline-start:44px;color:var(--amber)}
+@keyframes scroll{to{transform:translateX(50%)}}
+
+/* ---------- sections ---------- */
+section{padding:96px 0;position:relative}
+.sec-head{max-width:760px;margin-bottom:48px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-index{font-family:"Noto Kufi Arabic",sans-serif;font-weight:900;font-size:15px;color:var(--pink);display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.sec-head.center .sec-index{justify-content:center}
+.sec-index::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,var(--pink),transparent)}
+.sec-head h2{font-size:clamp(30px,4.6vw,50px);font-weight:900;line-height:1.45;margin:0 0 14px}
+.sec-head h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head p{font-size:17.5px;line-height:1.9;color:var(--muted);font-weight:500;margin:0}
+.reveal{transition:opacity .7s ease,transform .7s ease}
+
+/* demo */
+#demo{background:linear-gradient(180deg,var(--bg2),var(--bg));border-block:1px solid var(--line);overflow:hidden}
+#demo::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 400px at 92% 0%,var(--glow2),transparent 65%),radial-gradient(560px 380px at 4% 100%,var(--glow1),transparent 65%);pointer-events:none}
+#demo .wrap{position:relative}
+.demo-grid{display:grid;grid-template-columns:392px 1fr;gap:36px;align-items:start}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:30px;
+  box-shadow:var(--shadow);position:sticky;top:92px;
+}
+.panel h3{margin:0 0 6px;font-size:23px;font-weight:800}
+.panel .sub{color:var(--muted);font-weight:500;font-size:14.5px;line-height:1.85;margin:0 0 22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.field input,.field select{
+  width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;
+  font-size:16px;font-weight:600;background:var(--input);color:var(--ink);min-height:50px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 4px var(--glow1)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.voice-btn{
+  width:100%;background:var(--ink);color:var(--bg);border:0;border-radius:16px;
+  font-weight:700;font-size:15.5px;padding:15px;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;
+  transition:transform .15s;
+}
+.voice-btn:hover{transform:translateY(-1px)}
+.voice-btn.rec{background:var(--coral);color:#fff;animation:recpulse 1.2s infinite}
+@keyframes recpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,62,47,.5)}55%{box-shadow:0 0 0 12px rgba(255,62,47,0)}}
+.voice-note{font-size:13px;font-weight:600;color:var(--muted);text-align:center;margin:0 0 18px;line-height:1.75;min-height:22px}
+.gen-btn{width:100%;font-size:18px;padding:17px}
+.out-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.out-head h3{margin:0;font-size:25px;font-weight:800}
+.discount-pill{background:var(--grad);color:#fff;font-weight:700;padding:7px 18px;border-radius:99px;font-size:14px;box-shadow:0 12px 26px -10px rgba(240,45,125,.7)}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));gap:20px}
+.reel-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s}
+.reel-card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.mini-screen{aspect-ratio:9/12.8;color:#fff;padding:16px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.mini-screen::after{content:"";position:absolute;inset:auto -40% -28% -40%;height:62%;background:radial-gradient(closest-side,rgba(255,255,255,.32),transparent)}
+.style-tag{align-self:flex-start;background:rgba(0,0,0,.42);backdrop-filter:blur(4px);padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;position:relative;z-index:2}
+.mini-hook{font-family:"Noto Kufi Arabic",sans-serif;font-size:23.5px;font-weight:900;line-height:1.55;margin:auto 0 12px;position:relative;z-index:2;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.mini-price{display:flex;gap:9px;align-items:center;position:relative;z-index:2}
+.mini-price .now{background:#fff;color:#c2185b;font-weight:800;padding:3px 12px;border-radius:10px;font-size:17px}
+.mini-price .was{text-decoration:line-through;font-weight:700;opacity:.92;font-size:14px}
+.mini-shop{font-size:12.5px;font-weight:600;opacity:.95;margin-top:9px;position:relative;z-index:2}
+.reel-body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:11px;flex:1}
+.reel-body .script{font-size:13.5px;line-height:1.85;font-weight:500;color:var(--muted);margin:0}
+.reel-body .script b{color:var(--ink)}
+.reel-body .cap{font-size:12.5px;line-height:1.8;color:var(--muted);font-weight:600;margin:0;background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.copy-btn{margin-top:auto;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:14px;padding:11px;transition:.2s}
+.copy-btn:hover{border-color:var(--pink);color:var(--pink)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:34px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.step::before{content:attr(data-n);position:absolute;top:-28px;inset-inline-end:6px;font-family:"Noto Kufi Arabic",sans-serif;font-size:118px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--line);line-height:1;pointer-events:none}
+.step .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:22px;position:relative}
+.step:nth-child(1) .ic{background:linear-gradient(135deg,#ffb800,#ff7a1a)}
+.step:nth-child(2) .ic{background:var(--grad)}
+.step:nth-child(3) .ic{background:linear-gradient(135deg,#00b98a,#0077b6)}
+.step h3{margin:0 0 10px;font-size:21.5px;font-weight:800;position:relative}
+.step p{margin:0;line-height:1.9;color:var(--muted);font-weight:500;font-size:15.5px;position:relative}
+.step .ex{margin-top:18px;background:var(--panel2);border:1px dashed var(--line);border-radius:14px;padding:13px 15px;font-size:14px;font-weight:600;line-height:1.8;position:relative}
+
+/* viral bento */
+#viral{background:#0c0a16;color:#f5f2ff;overflow:hidden}
+#viral::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 420px at 88% 0%,rgba(240,45,125,.22),transparent 65%),radial-gradient(640px 420px at 6% 100%,rgba(109,74,255,.24),transparent 65%);pointer-events:none}
+#viral .wrap{position:relative}
+#viral .sec-head p{color:#a49dc2}
+.loop{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.loop-item{border:1px solid rgba(245,242,255,.14);border-radius:26px;padding:30px 26px;background:rgba(255,255,255,.04);backdrop-filter:blur(6px)}
+.loop-item.big{grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;background:linear-gradient(160deg,rgba(240,45,125,.28),rgba(109,74,255,.22) 70%),rgba(255,255,255,.04)}
+.loop-item .ic{font-family:"Noto Kufi Arabic",sans-serif;font-size:14px;font-weight:800;color:var(--amber);margin-bottom:14px}
+.loop-item h3{margin:0 0 9px;font-size:20px;font-weight:800;line-height:1.55}
+.loop-item.big h3{font-size:29px}
+.loop-item p{margin:0;color:#b6b0d4;line-height:1.9;font-weight:500;font-size:15px}
+
+/* compare */
+.compare{border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:var(--panel)}
+.compare table{width:100%;border-collapse:collapse;font-size:15.5px;table-layout:fixed}
+.compare th,.compare td{padding:18px 20px;text-align:right;border-bottom:1px solid var(--line);font-weight:600;line-height:1.7;vertical-align:top;word-wrap:break-word}
+.compare th{background:var(--panel2);font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:16px}
+.compare th.us{background:var(--grad);color:#fff}
+.compare td.us{background:var(--glow1);font-weight:700}
+.compare td:first-child{font-weight:700}
+.compare tr:last-child td{border-bottom:none}
+.yes{color:var(--mint);font-weight:800}.no{color:var(--muted);opacity:.65;font-weight:800}
+
+/* pricing */
+#pricing{background:linear-gradient(180deg,var(--bg),var(--bg2));border-block:1px solid var(--line);overflow:hidden}
+#pricing::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 380px at 50% 0%,var(--glow3),transparent 65%);pointer-events:none}
+#pricing .wrap{position:relative}
+.plans{display:grid;grid-template-columns:1fr 1.08fr;gap:26px;max-width:920px;margin:14px auto 0;align-items:stretch}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:38px 34px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative}
+.plan.hot{background:#12102a;color:#f5f2ff;border:0;overflow:hidden}
+.plan.hot::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 280px at 90% 0%,rgba(240,45,125,.4),transparent 65%),radial-gradient(380px 280px at 0% 100%,rgba(109,74,255,.4),transparent 65%);pointer-events:none}
+.plan.hot>*{position:relative}
+.plan .tag{position:absolute;top:26px;inset-inline-end:26px;background:var(--amber);color:#231400;border-radius:99px;padding:5px 15px;font-weight:800;font-size:13px}
+.plan h3{margin:0 0 6px;font-size:24px;font-weight:800}
+.plan .for{color:var(--muted);font-weight:500;font-size:15px;margin:0 0 24px;line-height:1.85;max-width:82%}
+.plan.hot .for{color:#b6b0d4}
+.price{font-family:"Noto Kufi Arabic",sans-serif;font-size:60px;font-weight:900;line-height:1.1}
+.price small{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:16px;font-weight:600;color:var(--muted)}
+.plan.hot .price small{color:#b6b0d4}
+.plan ul{list-style:none;padding:0;margin:28px 0 32px;display:grid;gap:14px;font-weight:600;font-size:15.5px;line-height:1.7}
+.plan li{display:flex;gap:11px;align-items:flex-start}
+.plan li::before{content:"✓";flex:none;width:25px;height:25px;border-radius:50%;background:rgba(0,185,138,.16);color:var(--mint);display:grid;place-items:center;font-weight:800;font-size:14px;margin-top:1px}
+.plan.hot li::before{background:rgba(255,184,0,.2);color:var(--amber)}
+.plan .btn{margin-top:auto;width:100%}
+
+/* faq + final */
+.faq{max-width:840px;margin:0 auto;display:grid;gap:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:2px 26px;box-shadow:var(--shadow)}
+summary{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:16.5px;padding:19px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px;line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:27px;font-weight:700;color:var(--pink);flex:none;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 20px;line-height:1.95;color:var(--muted);font-weight:500}
+.final{
+  border-radius:36px;color:#fff;padding:70px 44px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(130deg,#ff3e2f,#f02d7d 48%,#6d4aff);
+  box-shadow:0 44px 90px -34px rgba(240,45,125,.65);
+}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(480px 300px at 88% 0%,rgba(255,220,120,.5),transparent 60%),radial-gradient(520px 340px at 4% 110%,rgba(0,0,0,.32),transparent 62%)}
+.final>*{position:relative}
+.final h2{font-family:"Noto Kufi Arabic",sans-serif;font-size:clamp(30px,4.8vw,52px);font-weight:900;line-height:1.5;margin:0 0 16px}
+.final p{font-size:17.5px;font-weight:500;line-height:1.9;margin:0 auto 34px;max-width:620px;opacity:.96}
+.join{display:flex;gap:12px;max-width:600px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.join input{flex:1;min-width:240px;border:0;border-radius:99px;padding:16px 24px;font-size:16px;font-weight:600;min-height:56px;color:#17122b;background:#fff}
+.join input::placeholder{color:#8a84a3}
+.btn.white{background:#fff;color:#c2185b;box-shadow:0 18px 36px -14px rgba(0,0,0,.5)}
+.join-msg{margin:18px auto 0!important;font-weight:700;min-height:26px;font-size:15.5px!important}
+footer{padding:40px 0 48px;border-top:1px solid var(--line)}
+.foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-weight:600;color:var(--muted);font-size:14.5px}
+.foot b{color:var(--ink);font-family:"Noto Kufi Arabic",sans-serif}
+
+@media(max-width:1020px){
+  .side-card{display:none}
+  .chip.c1{inset-inline-start:2%}.chip.c2{inset-inline-end:2%}.chip.c3{display:none}
+  .loop{grid-template-columns:1fr 1fr}
+  .loop-item.big{grid-column:span 2;grid-row:auto;min-height:0}
+}
+@media(max-width:920px){
+  .demo-grid{grid-template-columns:1fr}
+  .panel{position:static}
+  .steps{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .nav-links{display:none}
+  section{padding:68px 0}
+  .hero{padding-top:52px}
+  .compare th,.compare td{padding:14px 12px;font-size:13.5px}
+  .final{padding:50px 24px;border-radius:28px}
+}
+@media(max-width:560px){
+  .nav-in{gap:12px}
+  .logo{font-size:16px;gap:9px}
+  .logo-mark{width:37px;height:37px;border-radius:11px}
+  .btn.small{padding:9px 17px;font-size:14px}
+  .loop{grid-template-columns:1fr}
+  .loop-item.big{grid-column:auto}
+  .chip{padding:9px 13px;font-size:12.5px}
+  .chip.c1{top:2%}
+  .chip.c2{bottom:9%}
+  .reel-hook{font-size:31px;min-height:138px}
+  .two{grid-template-columns:1fr 1fr}
+  .plan{padding:32px 24px}
+  .plan .for{max-width:100%}
+  .plan .tag{position:static;align-self:flex-start;margin-bottom:14px}
+  details{padding:2px 20px}
+  .stats{gap:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#">
+    <span class="logo-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M7 4.5v15l13-7.5-13-7.5Z" fill="#fff"/></svg></span>
+    <span>ShopReel AI<small>ريلز المحلات</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="#demo">الديمو</a><a href="#how">إزاي بيشتغل</a><a href="#viral">ليه هينتشر</a><a href="#pricing">الأسعار</a>
+  </div>
+  <a class="btn small" href="#demo">جرّب مجاناً</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="badge"><i></i> معمول لأصحاب المحلات في مصر والوطن العربي</span>
+  <h1>سجّل فويس <span class="u">15 ثانية</span><br>خد <span class="grad">5 ريلز تبيع</span></h1>
+  <p class="lede">قول عرض النهاردة بالعامية زي ما بتقوله للزبون، و<b>ShopReel</b> يحوّله لـ 5 فيديوهات 9:16 جاهزة للنشر: هوك يشد، صوت، كابشن، سعر، وكود خصم QR بيتتبّع المبيعات. <b>من غير ما تطلع بوشّك، ومن غير مونتاج.</b></p>
+  <div class="hero-cta">
+    <a class="btn" href="#demo">ولّد ريلز محلك دلوقتي
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="btn ghost" href="#pricing">شوف الأسعار</a>
+  </div>
+  <p class="hero-note">الديمو اللي تحت شغّال دلوقتي — جرّبه بعرض محلك الحقيقي</p>
+
+  <div class="stats">
+    <div class="stat"><b>15<em> ثانية</em></b><span>تسجيل صوتي بس</span></div>
+    <div class="stat"><b>5<em> ريلز</em></b><span>من عرض واحد</span></div>
+    <div class="stat"><b>صفر</b><span>ظهور بوشّك</span></div>
+    <div class="stat"><b>QR</b><span>تتبّع مبيعات حقيقي</span></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="side-card sc-r" aria-hidden="true">
+      <span class="tag">ريلز 2 — قبل / بعد</span>
+      <div class="hook">قبل: 350 جنيه<br>بعد: 199 بس</div>
+      <div class="pr">199 جنيه <s>350 جنيه</s></div>
+    </div>
+    <div class="side-card sc-l" aria-hidden="true">
+      <span class="tag">ريلز 3 — سر المحل</span>
+      <div class="hook">سر صغير محدش بيقوله…</div>
+      <div class="pr">خصم النهاردة بس</div>
+    </div>
+
+    <div class="chip c1" aria-hidden="true"><b>خصم 36%</b><small>اتحسب أوتوماتيك من السعرين</small></div>
+    <div class="chip c2" aria-hidden="true">اتعمل بـ <b>ShopReel</b><small>على كل ريلز منشور</small></div>
+    <div class="chip c3" aria-hidden="true">كود QR خاص بمحلك<small>كل عملية شراء بتتحسب</small></div>
+
+    <div class="phone" id="phone"><div class="screen">
+      <div class="notch" aria-hidden="true"></div>
+      <div class="progress" aria-hidden="true"><i></i></div>
+      <div class="reel-shop"><span class="avatar">ك</span> كشري أبو طارق <span style="opacity:.85;font-size:12.5px;font-weight:600">• القاهرة</span></div>
+      <div class="reel-hook" id="heroHook">استنى… الكشري بقى بكام؟!</div>
+      <div class="reel-price"><span class="price-now">45 جنيه</span><span class="price-was">70 جنيه</span></div>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+      <div class="reel-cap">عرض النهاردة بس عند <b>كشري أبو طارق</b> — امسح الـ QR وخد خصمك<br>#كشري #عروض_مصر #ShopReel</div>
+    </div></div>
+  </div>
+
+  <div class="anatomy" aria-label="مكونات كل ريلز">
+    <span>هوك أول 3 ثواني</span><span>تعليق صوتي بالعامية</span><span>سعر قبل وبعد</span><span>كابشن جاهز</span><span>كود خصم QR</span>
+  </div>
+</div></header>
+
+<div class="marquee-wrap" aria-hidden="true"><div class="marquee"><div class="marquee-track" id="marquee"></div></div></div>
+
+<section id="demo"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-index">01 — الديمو الحي</div>
+    <h2>جرّب بنفسك: اكتب عرضك،<br>وخد <span class="grad">5 ريلز</span></h2>
+    <p>دي نفس التجربة اللي صاحب المحل هيعيشها: يقول العرض مرة واحدة، ويطلع له 5 نسخ بأساليب مختلفة يختار منها وينشر. عدّل البيانات وشوف النتيجة بتتغير فوراً.</p>
+  </div>
+
+  <div class="demo-grid">
+    <div class="panel">
+      <h3>عرض النهاردة</h3>
+      <p class="sub">سجّل بصوتك أو اكتب العرض. كل ما كنت محدد في السعر والمدة، الريلز هتبيع أكتر.</p>
+
+      <button class="voice-btn" id="voiceBtn" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span id="voiceLabel">سجّل فويس بالعامية</span>
+      </button>
+      <p class="voice-note" id="voiceNote">مثال: «عندنا كشري كبير النهاردة بـ 45 بدل 70»</p>
+
+      <div class="field"><label for="shop">اسم المحل</label><input id="shop" value="كشري أبو طارق" maxlength="40"></div>
+      <div class="two">
+        <div class="field"><label for="cat">نوع المحل</label>
+          <select id="cat">
+            <option>مطعم / أكل</option><option>ملابس</option><option>موبايلات وإلكترونيات</option>
+            <option>حلويات ومخابز</option><option>صيدلية / عناية</option><option>سوبر ماركت</option><option>أثاث وديكور</option>
+          </select></div>
+        <div class="field"><label for="dur">مدة العرض</label>
+          <select id="dur"><option>النهاردة بس</option><option>لحد آخر الأسبوع</option><option>3 أيام بس</option><option>لحد نفاد الكمية</option></select></div>
+      </div>
+      <div class="field"><label for="product">المنتج أو العرض</label><input id="product" value="كشري كبير بالدقة والشطة" maxlength="60"></div>
+      <div class="two">
+        <div class="field"><label for="oldPrice">السعر قبل (جنيه)</label><input id="oldPrice" type="number" inputmode="numeric" value="70" min="1"></div>
+        <div class="field"><label for="newPrice">السعر بعد (جنيه)</label><input id="newPrice" type="number" inputmode="numeric" value="45" min="1"></div>
+      </div>
+      <div class="field"><label for="tone">نبرة الريلز</label>
+        <select id="tone"><option value="fun">خفيفة ودمها خفيف</option><option value="urgent">حماسية ومستعجلة</option><option value="trust">هادية وموثوقة</option></select></div>
+
+      <button class="btn gen-btn" id="genBtn" type="button">ولّد الـ 5 ريلز</button>
+    </div>
+
+    <div>
+      <div class="out-head">
+        <h3 id="outTitle">ريلزك جاهزة للنشر</h3>
+        <span class="discount-pill" id="discountPill"></span>
+      </div>
+      <div class="reels" id="reels"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-index">02 — إزاي بيشتغل</div>
+    <h2>من الفويس للنشر<br>في <span class="grad">3 خطوات</span></h2>
+    <p>مفيش كاميرا، مفيش مونتاج، مفيش كتابة إنجليزي. صاحب المحل بيعمل اللي بيعمله كل يوم: يتكلم عن عرضه.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal" data-n="1">
+      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+      <h3>سجّل فويس 15 ثانية</h3>
+      <p>بالعامية المصرية، من موبايلك، وانت واقف في المحل. الذكاء الاصطناعي بيفهم الأسعار والمنتج ومدة العرض لوحده.</p>
+      <div class="ex">«يا جماعة، النهاردة التيشيرت الصيفي عندنا بـ 199 بدل 350، لحد آخر الأسبوع»</div>
+    </div>
+    <div class="step reveal" data-n="2">
+      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z" fill="#fff"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8L19 15.5Z" fill="#fff" opacity=".85"/></svg></div>
+      <h3>الـ AI يركّب 5 ريلز</h3>
+      <p>خمس نسخ بأساليب مختلفة: صدمة السعر، قبل وبعد، سر المحل، تحدي، وآخر فرصة. بصوت وكابشن وصور وسعر واضح.</p>
+      <div class="ex">كل ريلز 9:16 جاهز لتيك توك وإنستجرام وفيسبوك، مع كود خصم QR خاص بمحلك.</div>
+    </div>
+    <div class="step reveal" data-n="3">
+      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9m8 10V5m8 14v-8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <h3>انشر وتتبّع المبيعات</h3>
+      <p>النشر بيتم أوتوماتيك على حساباتك، وكل زبون يمسح الـ QR أو يستخدم الكود بيتحسب: تعرف الريلز جابت كام عملية بيع فعلاً.</p>
+      <div class="ex">مش لايكات وبس — أرقام مبيعات حقيقية لكل فيديو.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="viral"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-index">03 — محرك الانتشار</div>
+    <h2>الفيرال مبني جوه المنتج،<br>مش في الإعلانات</h2>
+    <p>كل ريلز بيطلع من ShopReel بيجيب صاحب محل جديد. دي الحلقة اللي بتخلي النمو يمشي لوحده.</p>
+  </div>
+  <div class="loop">
+    <div class="loop-item big reveal">
+      <div class="ic">01 — العلامة</div>
+      <h3>«اتعمل بـ ShopReel» على كل فيديو</h3>
+      <p>توقيع صغير على كل ريلز منشور، قدّام آلاف الزباين وأصحاب المحلات اللي في نفس الشارع. كل فيديو ناجح هو إعلان مجاني للأداة اللي عملته.</p>
+    </div>
+    <div class="loop-item reveal"><div class="ic">02 — الغيرة الصحية</div><h3>المحل اللي جنبك بينشر كل يوم</h3><p>لما محل واحد في الشارع يبدأ يجيب زباين من الريلز، باقي الشارع كله عايز نفس الأداة.</p></div>
+    <div class="loop-item reveal"><div class="ic">03 — كود الخصم</div><h3>الزبون بيشارك عشان يكسب</h3><p>كود QR بخصم حقيقي بيخلي الزباين يبعتوا الريلز لصحابهم بدل ما يتفرجوا ويمشوا.</p></div>
+    <div class="loop-item reveal"><div class="ic">04 — الترند المحلي</div><h3>ترندات بالعامية، مش مترجمة</h3><p>هوكات وأصوات ماشية في مصر دلوقتي، متظبطة على نوع المحل والحي اللي هو فيه.</p></div>
+    <div class="loop-item reveal"><div class="ic">05 — الحلقة</div><h3>كل محل جديد بيجيب اللي بعده</h3><p>ريلز واحد ينتشر في حي، فيدخل 3 محلات من نفس الحي، وكل واحد فيهم ينشر كل يوم.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-index">04 — المقارنة</div>
+    <h2>الأدوات الموجودة معمولة للكريتورز.<br><span class="grad">دي معمولة للمحل.</span></h2>
+  </div>
+  <div class="compare"><table>
+    <tr><th></th><th class="us">ShopReel AI</th><th>أدوات المونتاج</th><th>وكالة سوشيال</th></tr>
+    <tr><td>بيفهم العامية المصرية</td><td class="us"><span class="yes">✓</span> من فويس واحد</td><td><span class="no">✕</span> كتابة يدوية</td><td><span class="yes">✓</span> بس ببطء</td></tr>
+    <tr><td>محتاج تطلع بوشّك</td><td class="us"><span class="yes">✓</span> لأ، خالص</td><td><span class="no">✕</span> غالباً أيوه</td><td><span class="no">✕</span> تصوير في المحل</td></tr>
+    <tr><td>الوقت لحد النشر</td><td class="us">دقايق</td><td>ساعات تعلّم ومونتاج</td><td>أيام</td></tr>
+    <tr><td>تتبّع مبيعات من الفيديو</td><td class="us"><span class="yes">✓</span> QR وكود خصم</td><td><span class="no">✕</span></td><td><span class="no">✕</span> تقارير لايكات</td></tr>
+    <tr><td>التكلفة الشهرية</td><td class="us">من $19</td><td>اشتراك + وقتك</td><td>مئات الدولارات</td></tr>
+  </table></div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="sec-head center reveal">
+    <div class="sec-index">05 — الأسعار</div>
+    <h2>أرخص من يومية<br><span class="grad">صنايعي واحد</span></h2>
+    <p>باقة واحدة للمحل، من غير عقود ومن غير مفاجآت. إلغاء في أي وقت.</p>
+  </div>
+  <div class="plans">
+    <div class="plan">
+      <h3>الأساسية</h3><p class="for">للمحل اللي عايز ينشر عرض كل يوم ويبدأ يتشاف.</p>
+      <div class="price">$19<small> / شهر</small></div>
+      <ul>
+        <li>30 عرض في الشهر — 5 ريلز لكل عرض</li>
+        <li>فويس بالعامية + صوت وكابشن أوتوماتيك</li>
+        <li>نشر على تيك توك وإنستجرام وفيسبوك</li>
+        <li>كود خصم QR وتتبّع مبيعات أساسي</li>
+      </ul>
+      <a class="btn ghost" href="#join">ابدأ بالأساسية</a>
+    </div>
+    <div class="plan hot">
+      <span class="tag">الأكثر اختياراً</span>
+      <h3>النمو</h3><p class="for">للمحلات والفروع اللي عايزة الريلز تبقى قناة بيع يومية.</p>
+      <div class="price">$49<small> / شهر</small></div>
+      <ul>
+        <li>عروض غير محدودة + أولوية توليد</li>
+        <li>من غير علامة ShopReel على الفيديو</li>
+        <li>أصوات وترندات محلية محدثة أسبوعياً</li>
+        <li>تقارير مبيعات لكل ريلز ولكل فرع</li>
+        <li>جدولة نشر في أوقات الذروة في حيّك</li>
+      </ul>
+      <a class="btn" href="#join">ابدأ بالنمو</a>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head center reveal">
+    <div class="sec-index">06 — الأسئلة</div>
+    <h2>قبل ما تسأل، <span class="grad">جاوبنا</span></h2>
+  </div>
+  <div class="faq">
+    <details><summary>أنا مش بعرف أتصور ولا أتكلم قدام كاميرا، ينفع؟</summary><p>أيوه، ده أصل الفكرة. انت بتسجل فويس بس زي ما بتبعت واتساب، والفيديو بيطلع بصوت وصور وكابشن من غير ما وشّك يظهر خالص.</p></details>
+    <details><summary>الـ AI هيفهم كلامي بالعامية والأسعار؟</summary><p>النظام متدرب على العامية المصرية وأسماء المنتجات والأسعار وطريقة كلام أصحاب المحلات. ولو رقم اتفهم غلط، بتعدّله بضغطة قبل النشر.</p></details>
+    <details><summary>إزاي أعرف إن الريلز جابت مبيعات فعلاً؟</summary><p>كل ريلز عليه كود خصم QR خاص بيه. الزبون يمسحه في المحل أو يستخدم الكود، وانت تشوف في لوحتك كل فيديو جاب كام عملية شراء.</p></details>
+    <details><summary>بينشر على حساباتي أنا ولا حساب ShopReel؟</summary><p>على حسابات محلك انت: تيك توك وإنستجرام وفيسبوك. الجمهور والزباين بيبنوا عندك، مش عندنا.</p></details>
+    <details><summary>لو العرض خلص أو السعر اتغير؟</summary><p>بتسجل فويس جديد في 15 ثانية، والريلز القديمة بتتوقف والجديدة بتنزل مكانها. العرض دايماً محدث زي ما هو في المحل.</p></details>
+  </div>
+</div></section>
+
+<section id="join" style="padding-top:0"><div class="wrap">
+  <div class="final">
+    <h2>محلك اللي جنبه هيبدأ ينشر بكرة.<br>هتكون قبله ولا بعده؟</h2>
+    <p>سيب اسم محلك ورقمك، وهنبعتلك دعوة التجربة أول ما نفتح لأوائل المحلات في منطقتك.</p>
+    <form class="join" id="joinForm">
+      <input id="joinInput" placeholder="اسم المحل + رقم الموبايل" aria-label="اسم المحل ورقم الموبايل" maxlength="80">
+      <button class="btn white" type="submit">انسخ رسالة الانضمام</button>
+    </form>
+    <p class="join-msg" id="joinMsg" role="status"></p>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot">
+  <span><b>ShopReel AI</b> — ريلز المحلات</span>
+  <span>فويس 15 ثانية… 5 ريلز تبيع.</span>
+</div></footer>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* waveform bars */
+(function(){
+  var w = $('wave'), html = '';
+  for (var i = 0; i < 26; i++) {
+    html += '<i style="animation-delay:' + (i * 0.07) + 's;animation-duration:' + (0.7 + (i % 5) * 0.14) + 's"></i>';
+  }
+  w.innerHTML = html;
+})();
+
+/* marquee */
+(function(){
+  var items = ['كشري','موبايلات','ملابس','حلويات','صيدليات','سوبر ماركت','أثاث','عطور','أحذية','مخابز','إكسسوارات','قهوة'];
+  var one = items.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+  $('marquee').innerHTML = one + one;
+})();
+
+/* hero hook rotation */
+(function(){
+  if (reduced) return;
+  var hooks = [
+    'استنى… الكشري بقى بكام؟!',
+    'ده مش سعر، ده غلطة مطبعية!',
+    'قبل ما تطلب من برّه… شوف ده',
+    'آخر يوم في العرض، متلومناش!'
+  ];
+  var i = 0, el = $('heroHook');
+  setInterval(function(){ i = (i + 1) % hooks.length; el.textContent = hooks[i]; }, 4000);
+})();
+
+/* phone tilt (pointer devices only) */
+(function(){
+  if (reduced || !window.matchMedia('(hover:hover)').matches) return;
+  var stage = $('stage'), phone = $('phone');
+  stage.addEventListener('mousemove', function(e){
+    var r = stage.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - .5;
+    var y = (e.clientY - r.top) / r.height - .5;
+    phone.style.transform = 'rotate(-2deg) rotateY(' + (-x * 10) + 'deg) rotateX(' + (y * 7) + 'deg)';
+  });
+  stage.addEventListener('mouseleave', function(){ phone.style.transform = 'rotate(-2deg)'; });
+})();
+
+/* scroll reveal */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: .12 });
+  els.forEach(function(el){ io.observe(el); });
+})();
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function num(v, fallback){
+  var n = parseFloat(v);
+  return (isFinite(n) && n > 0) ? Math.round(n) : fallback;
+}
+
+var GRADS = [
+  'linear-gradient(165deg,#ff6a1a,#f02d7d 60%,#5b2ee5)',
+  'linear-gradient(165deg,#00b98a,#0077b6 72%,#023e8a)',
+  'linear-gradient(165deg,#6d4aff,#b02ee5 60%,#f02d7d)',
+  'linear-gradient(165deg,#ffb800,#ff3e2f 70%,#991b1b)',
+  'linear-gradient(165deg,#17122b,#3b2a6d 58%,#b45309)'
+];
+
+function buildReels(){
+  var shop = $('shop').value.trim() || 'محلك';
+  var cat = $('cat').value;
+  var product = $('product').value.trim() || 'عرض النهاردة';
+  var dur = $('dur').value;
+  var tone = $('tone').value;
+  var oldP = num($('oldPrice').value, 100);
+  var newP = num($('newPrice').value, 70);
+  var disc = oldP > newP ? Math.round((1 - newP / oldP) * 100) : 0;
+  var save = oldP - newP;
+
+  $('discountPill').textContent = disc > 0
+    ? 'خصم ' + disc + '% — الزبون بيوفّر ' + save + ' جنيه'
+    : 'ركّز على القيمة في الهوك';
+  $('outTitle').textContent = '5 ريلز لـ ' + shop;
+
+  var fun = tone === 'fun', urgent = tone === 'urgent';
+  var cta = urgent ? 'الحق قبل ما يخلص!' : (fun ? 'تعالى جرّب وقولنا رأيك' : 'زورنا في المحل أو اطلب دلوقتي');
+  var tags = '#عروض_مصر #' + cat.split(' ')[0].replace(/\//g,'') + ' #ShopReel #خصم';
+
+  var reels = [
+    {
+      style:'صدمة السعر',
+      hook:'استنى… ' + product + ' بقى بـ ' + newP + ' بس؟!',
+      script:'أول 3 ثواني: السعر القديم ' + oldP + ' بيتمسح ويظهر ' + newP + ' كبير. تعليق صوتي: «أيوه، زي ما سمعت». آخر ثانية: ' + cta + ' — العرض ' + dur + '.',
+      cap:'الصدمة حقيقية: ' + product + ' عند ' + shop + ' بـ ' + newP + ' بدل ' + oldP + ' جنيه، ' + dur + '. امسح الـ QR وخد خصمك. ' + tags
+    },
+    {
+      style:'قبل / بعد',
+      hook:'قبل: ' + oldP + ' جنيه. بعد: ' + newP + ' بس',
+      script:'شاشة متقسمة: «قبل» باهتة بسعر ' + oldP + '، و«بعد» ملوّنة بسعر ' + newP + ' مع صوت ترند. تعليق: «الفرق ' + save + ' جنيه في جيبك».',
+      cap:'قبل وبعد من غير فلاتر: ' + product + ' نزل من ' + oldP + ' لـ ' + newP + ' عند ' + shop + '. ' + tags
+    },
+    {
+      style:'سر المحل',
+      hook:'سر صغير من ' + shop + ' محدش بيقوله…',
+      script:'همس في الأول: «مش المفروض نقول كده». بعدين كشف العرض: ' + product + ' بـ ' + newP + ' بدل ' + oldP + '، ' + dur + '. فضول = مشاهدات كاملة.',
+      cap:'السر اتكشف: ' + product + ' بـ ' + newP + ' جنيه بس عند ' + shop + '، ' + dur + '. ' + tags
+    },
+    {
+      style:'التحدي',
+      hook:'تحدي: هات ' + product + ' أرخص من ' + newP + '!',
+      script:'هوك التحدي بيستفز التعليقات: «لو لقيته أرخص، الخصم علينا». كل تعليق بيرفع وصول الريلز، والسعر ' + newP + ' ثابت على الشاشة طول الفيديو.',
+      cap:'قبلنا التحدي: ' + product + ' بـ ' + newP + ' بدل ' + oldP + ' عند ' + shop + '. لقيته أرخص؟ قولنا في التعليقات. ' + tags
+    },
+    {
+      style:'آخر فرصة',
+      hook:'آخر فرصة: ' + dur + ' ويخلص العرض',
+      script:'عدّاد تنازلي على الشاشة وصوت مستعجل: «' + product + ' بـ ' + newP + ' بدل ' + oldP + '، وبعدها السعر بيرجع». إلحاح حقيقي لأنه مربوط بمدة العرض فعلاً.',
+      cap: dur + ' بس! ' + product + ' بـ ' + newP + ' جنيه عند ' + shop + ' بدل ' + oldP + '. ' + cta + ' ' + tags
+    }
+  ];
+
+  $('reels').innerHTML = reels.map(function(r, i){
+    return '<article class="reel-card">' +
+      '<div class="mini-screen" style="background:' + GRADS[i] + '">' +
+        '<span class="style-tag">ريلز ' + (i + 1) + ' — ' + esc(r.style) + '</span>' +
+        '<div class="mini-hook">' + esc(r.hook) + '</div>' +
+        '<div class="mini-price"><span class="now">' + newP + ' جنيه</span>' +
+        (oldP > newP ? '<span class="was">' + oldP + ' جنيه</span>' : '') + '</div>' +
+        '<div class="mini-shop">' + esc(shop) + ' • ' + esc(dur) + ' • اتعمل بـ ShopReel</div>' +
+      '</div>' +
+      '<div class="reel-body">' +
+        '<p class="script"><b>السكريبت:</b> ' + esc(r.script) + '</p>' +
+        '<p class="cap">' + esc(r.cap) + '</p>' +
+        '<button class="copy-btn" type="button" data-cap="' + esc(r.cap) + '">انسخ الكابشن</button>' +
+      '</div></article>';
+  }).join('');
+
+  var btns = document.querySelectorAll('.copy-btn');
+  for (var b = 0; b < btns.length; b++) {
+    btns[b].addEventListener('click', function(){
+      copyText(this.getAttribute('data-cap'), this, 'اتنسخ ✓');
+    });
+  }
+}
+
+function copyText(text, btn, doneLabel){
+  function done(){
+    if (!btn) return;
+    var old = btn.textContent;
+    btn.textContent = doneLabel;
+    setTimeout(function(){ btn.textContent = old; }, 1800);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); done();
+  }
+}
+
+$('genBtn').addEventListener('click', function(){
+  buildReels();
+  $('reels').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block:'nearest' });
+});
+['shop','cat','product','dur','tone','oldPrice','newPrice'].forEach(function(id){
+  $(id).addEventListener('input', buildReels);
+  $(id).addEventListener('change', buildReels);
+});
+buildReels();
+
+/* voice input (progressive enhancement) */
+(function(){
+  var btn = $('voiceBtn'), label = $('voiceLabel'), note = $('voiceNote');
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    btn.addEventListener('click', function(){
+      note.textContent = 'التسجيل الصوتي مش مدعوم في المتصفح ده — اكتب العرض في خانة «المنتج أو العرض» وهتتولد الريلز فوراً.';
+      $('product').focus();
+    });
+    return;
+  }
+  var rec = new SR();
+  rec.lang = 'ar-EG'; rec.interimResults = false;
+  var listening = false;
+  btn.addEventListener('click', function(){
+    if (listening) { rec.stop(); return; }
+    try { rec.start(); } catch (e) {}
+  });
+  rec.onstart = function(){
+    listening = true; btn.classList.add('rec');
+    label.textContent = 'بيسمعك… اتكلم دلوقتي (اضغط للإيقاف)';
+  };
+  rec.onresult = function(ev){
+    var text = ev.results[0][0].transcript.trim();
+    if (text) {
+      $('product').value = text.slice(0, 60);
+      note.textContent = 'سمعناك: «' + text + '» — عدّل السعر لو محتاج، والريلز اتحدثت.';
+      buildReels();
+    }
+  };
+  rec.onerror = function(){
+    note.textContent = 'معرفناش نسمعك المرة دي — جرّب تاني أو اكتب العرض يدوياً.';
+  };
+  rec.onend = function(){
+    listening = false; btn.classList.remove('rec');
+    label.textContent = 'سجّل فويس بالعامية';
+  };
+})();
+
+/* join */
+$('joinForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var v = $('joinInput').value.trim();
+  if (!v) { $('joinMsg').textContent = 'اكتب اسم محلك ورقمك الأول.'; $('joinInput').focus(); return; }
+  var msg = 'أهلاً ShopReel، أنا صاحب محل وعايز أجرّب ريلز المحلات. بياناتي: ' + v;
+  copyText(msg, null, '');
+  $('joinMsg').textContent = 'رسالتك اتنسخت ✓ الصقها وابعتها لنا، وهنرد عليك بدعوة التجربة.';
+});
+</script>
+</body>
+</html>
